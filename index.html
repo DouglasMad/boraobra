@@ -16,9 +16,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/logo-quadrado.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
 
   <script type="application/ld+json">
@@ -392,7 +390,7 @@
       <button type="submit" class="btn btn--primary btn--lg btn--block">
         <svg class="ico"><use href="#i-whatsapp"/></svg> Enviar pelo WhatsApp
       </button>
-      <p class="form__note">Ao enviar, será aberta uma conversa no WhatsApp com a sua mensagem já preenchida.</p>
+      <p class="form__note">Ao enviar, será aberta uma conversa no WhatsApp com a sua mensagem já preenchida. Os dados não ficam guardados neste site. Saiba mais na <a href="politica-privacidade.html">Política de Privacidade</a>.</p>
     </form>
   </div>
 </section>
@@ -426,9 +424,13 @@
       <a href="https://www.instagram.com/boradobra" target="_blank" rel="noopener"><svg class="ico"><use href="#i-instagram"/></svg> @boradobra</a>
     </div>
   </div>
+  <p class="container footer__ral">Em caso de litígio, o consumidor pode recorrer a uma Entidade de Resolução Alternativa de Litígios de Consumo. Mais informações no <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener">Portal do Consumidor</a>.</p>
   <div class="container footer__bottom">
     <span>© <span id="ano">2026</span> Bora D’Obra! Todos os direitos reservados.</span>
-    <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a>
+    <span class="footer__legal">
+      <a href="politica-privacidade.html">Privacidade e Cookies</a>
+      <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a>
+    </span>
     <span class="footer__credit">Produzido por <a href="https://spsuporte.pt" target="_blank" rel="noopener">SP Suporte</a></span>
   </div>
 </footer>
