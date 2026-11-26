@@ -432,6 +432,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer__contact a { display: inline-flex; align-items: center; gap: 10px; }
 .footer__bottom { border-top: 1px solid rgba(255, 255, 255, .08); padding: 22px 0 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; }
 .footer__bottom a { text-decoration: underline; text-underline-offset: 3px; }
+.footer__credit a { color: var(--areia); font-weight: 700; }
+.footer__credit a:hover { color: var(--tijolo-claro); }
 @media (max-width: 760px) { .footer__inner { grid-template-columns: 1fr 1fr; } .footer__brand { grid-column: 1 / -1; } }
 
 /* ---------- WhatsApp flutuante ---------- */
