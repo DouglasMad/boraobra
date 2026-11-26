@@ -63,6 +63,77 @@
     });
   }
 
+  // ---------- Aviso de cookies / consentimento ----------
+  // A escolha fica guardada em localStorage ("bo-consent") durante 6 meses.
+  // Para ativar estatísticas no futuro, coloque o código dentro de loadAnalytics():
+  // só é executado depois de o visitante clicar em "Aceitar".
+  var CONSENT_KEY = 'bo-consent';
+  var CONSENT_DAYS = 180;
+
+  function loadAnalytics() {
+    // Ex.: inserir aqui o script de estatísticas (Google Analytics, etc.).
+  }
+
+  function readConsent() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+      if (c && (Date.now() - c.date) / 864e5 < CONSENT_DAYS) return c;
+    } catch (e) {}
+    return null;
+  }
+
+  function saveConsent(analytics) {
+    var c = { analytics: analytics, date: Date.now() };
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify(c)); } catch (e) {}
+    return c;
+  }
+
+  var banner;
+  function hideBanner() {
+    if (!banner) return;
+    banner.classList.remove('is-visible');
+    setTimeout(function () { banner.hidden = true; }, 400);
+  }
+  function showBanner() {
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.className = 'cookie';
+      banner.setAttribute('role', 'dialog');
+      banner.setAttribute('aria-live', 'polite');
+      banner.setAttribute('aria-label', 'Aviso de cookies');
+      banner.innerHTML =
+        '<div class="cookie__icon" aria-hidden="true">🍪</div>' +
+        '<div class="cookie__text">' +
+          '<strong>A sua privacidade é importante</strong>' +
+          '<p>Usamos apenas o armazenamento essencial para o site funcionar. Se aceitar, poderemos também usar estatísticas anónimas para melhorar o site. ' +
+          '<a href="politica-privacidade.html#cookies">Saber mais</a></p>' +
+        '</div>' +
+        '<div class="cookie__actions">' +
+          '<button type="button" class="btn btn--outline btn--sm" data-consent="reject">Recusar</button>' +
+          '<button type="button" class="btn btn--primary btn--sm" data-consent="accept">Aceitar</button>' +
+        '</div>';
+      banner.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-consent]');
+        if (!b) return;
+        var accepted = b.getAttribute('data-consent') === 'accept';
+        saveConsent(accepted);
+        if (accepted) loadAnalytics();
+        hideBanner();
+      });
+      document.body.appendChild(banner);
+    }
+    banner.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { banner.classList.add('is-visible'); }); });
+  }
+
+  var consent = readConsent();
+  if (consent) { if (consent.analytics) loadAnalytics(); }
+  else setTimeout(showBanner, 800);
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-cookie-settings]')) { e.preventDefault(); showBanner(); }
+  });
+
   // Formulário → WhatsApp
   var form = document.getElementById('form-orcamento');
   if (form) {
