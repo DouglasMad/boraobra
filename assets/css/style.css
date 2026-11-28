@@ -25,9 +25,10 @@
   --marrom-3: #4A3628;
   --texto: #2A1E17;
   --texto-2: #7A5A45;
-  --creme: #FBF5EE;
-  --creme-2: #F3EAE0;
+  --creme: #F1E3D2;
+  --creme-2: #E4D0BA;
   --areia: #E9D7C4;
+  --creme-claro: #FBF5EE;
   --branco: #fff;
 
   --radius: 18px;
@@ -303,7 +304,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .service--feature { background: var(--marrom); border-color: var(--marrom); color: #fff; }
 .service--feature h3 { color: #fff; }
 .service--feature p { color: rgba(251, 245, 238, .75); }
-.service--feature li { color: var(--creme); }
+.service--feature li { color: var(--creme-claro); }
 .service--feature ul { border-color: rgba(255, 255, 255, .15); }
 .service--feature .service__icon { background: linear-gradient(135deg, var(--tijolo), var(--terracota)); color: #fff; }
 .service__link { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--tijolo-claro); font-size: 14.5px; }
